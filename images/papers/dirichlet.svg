@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Clustering event sequences with a Dirichlet mixture</title>
+  <desc id="description">Four event sequences group into two Hawkes models. The blue sequences share a short delay between events and the orange sequences share a longer delay.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; text-anchor: middle }
+    .label { font-size: 20px }
+    .events { stroke-width: 7; stroke-linecap: round; fill: none }
+    .routes { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 180 }
+    .kernel { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 330 }
+    @media (prefers-reduced-motion: no-preference) {
+      .short { animation: short 7s ease-in-out infinite }
+      .long { animation: long 7s ease-in-out infinite }
+      .routes { animation: group 7s ease-in-out infinite }
+      .kernel { animation: fit 7s ease-in-out infinite }
+      .area { animation: fill 7s ease-in-out infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes short {
+      0%, 8%, 100% { stroke: #627087 }
+      20%, 92% { stroke: #2456ce }
+    }
+    @keyframes long {
+      0%, 15%, 100% { stroke: #627087 }
+      27%, 92% { stroke: #c45524 }
+    }
+    @keyframes group {
+      0%, 22% { stroke-dashoffset: 180; opacity: 0 }
+      28% { opacity: 1 }
+      50%, 92% { stroke-dashoffset: 0; opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes fit {
+      0%, 46% { stroke-dashoffset: 330; opacity: 0 }
+      52% { opacity: 1 }
+      77%, 92% { stroke-dashoffset: 0; opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes fill {
+      0%, 66%, 100% { opacity: 0 }
+      77%, 92% { opacity: 1 }
+    }
+  </style>
+  <defs>
+    <path id="timeline" d="M19 0H237m-7-6 7 6-7 6" fill="none" stroke="#b4c1d5" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="axis" d="M386 -78V0H578m-7-6 7 6-7 6" fill="none" stroke="#b4c1d5" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="early" d="M387 0C396 0 397 -70 407 -70S419 -29 432 -15 468 -1 563 -1"/>
+    <path id="late" d="M387 0C409 0 423 -4 432 -29S442 -66 453 -66 470 -46 478 -26 500 -1 563 -1"/>
+    <path id="cluster-a" d="M252 80C300 80 307 108 357 108M252 194C295 194 310 108 357 108"/>
+    <path id="cluster-b" d="M252 137C300 137 306 228 357 228M252 251C298 251 304 228 357 228"/>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <g fill="#243247">
+    <text x="129" y="34">Event sequences</text>
+    <text x="480" y="34">Hawkes kernels</text>
+  </g>
+  <use href="#timeline" y="80"/><use href="#timeline" y="137"/>
+  <use href="#timeline" y="194"/><use href="#timeline" y="251"/>
+  <g class="events">
+    <path class="short" stroke="#2456ce" d="M32 65v30M51 65v30M72 65v30M158 65v30M181 65v30M198 65v30
+      M49 179v30M71 179v30M89 179v30M141 179v30M164 179v30M185 179v30"/>
+    <path class="long" stroke="#c45524" d="M27 122v30M92 122v30M154 122v30M214 122v30
+      M37 236v30M100 236v30M158 236v30M219 236v30"/>
+  </g>
+  <g fill="none" stroke="#e4eaf4" stroke-width="4">
+    <use href="#cluster-a"/><use href="#cluster-b"/>
+  </g>
+  <use class="routes" href="#cluster-a" stroke="#2456ce"/>
+  <use class="routes" href="#cluster-b" stroke="#c45524"/>
+  <g transform="translate(0 142)">
+    <use class="area" href="#early" fill="#dbe6ff"/>
+    <use href="#axis"/>
+    <use href="#early" fill="none" stroke="#dbe6ff" stroke-width="4"/>
+    <use class="kernel" href="#early" stroke="#2456ce"/>
+    <circle cx="357" cy="-34" r="8" fill="#2456ce"/>
+    <text class="label" x="505" y="-43" fill="#2456ce">Short lag</text>
+  </g>
+  <g transform="translate(0 262)">
+    <use class="area" href="#late" fill="#f9e3d7"/>
+    <use href="#axis"/>
+    <use href="#late" fill="none" stroke="#f9e3d7" stroke-width="4"/>
+    <use class="kernel" href="#late" stroke="#c45524"/>
+    <circle cx="357" cy="-34" r="8" fill="#c45524"/>
+    <text class="label" x="532" y="-43" fill="#c45524">Long lag</text>
+  </g>
+</svg>

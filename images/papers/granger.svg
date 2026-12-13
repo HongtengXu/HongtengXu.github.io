@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Reading a Granger graph from sparse Hawkes kernels</title>
+  <desc id="description">A nonzero kernel gives an arrow from A to B and another from B to C. The A-to-C kernel shrinks to zero, leaving no direct edge.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; text-anchor: middle }
+    .pair { font-size: 22px }
+    .kernel { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 270 }
+    .link { fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 92 }
+    .candidate { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .kernel { animation: fit 7s ease-in-out infinite }
+      .candidate { animation: eliminate 7s ease-in-out infinite }
+      .shrink { animation: shrink 7s ease-in-out infinite }
+      .zero { animation: zero 7s ease-in-out infinite }
+      .link { animation: connect 7s ease-in-out infinite }
+      .tip { animation: tip 7s ease-in-out infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes fit {
+      0%, 4% { stroke-dashoffset: 270; opacity: 0 }
+      10% { opacity: 1 }
+      39%, 92% { stroke-dashoffset: 0; opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes eliminate {
+      0%, 55%, 100% { opacity: 0 }
+      8%, 37% { opacity: 1 }
+    }
+    @keyframes shrink {
+      0%, 20% { transform: scaleY(1) }
+      52%, 100% { transform: scaleY(0) }
+    }
+    @keyframes zero {
+      0%, 48%, 100% { opacity: 0 }
+      57%, 92% { opacity: 1 }
+    }
+    @keyframes connect {
+      0%, 40% { stroke-dashoffset: 92; opacity: 0 }
+      47% { opacity: 1 }
+      67%, 92% { stroke-dashoffset: 0; opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes tip {
+      0%, 60%, 100% { opacity: 0 }
+      67%, 92% { opacity: 1 }
+    }
+  </style>
+  <defs>
+    <path id="axis" d="M112 -54V0H274m-7-6 7 6-7 6" fill="none" stroke="#b4c1d5" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="ab" d="M113 -48C126 -48 132 -21 155 -13S215 -1 260 -1"/>
+    <path id="bc" d="M113 0C135 0 144 -6 158 -32S190 -51 202 -32 224 -2 260 -1"/>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <g fill="#243247">
+    <text x="146" y="34">Triggering kernels</text>
+    <text x="450" y="34">Granger graph</text>
+  </g>
+  <g transform="translate(0 114)">
+    <text class="pair" x="58" y="-11" fill="#2456ce">A → B</text>
+    <use href="#axis"/>
+    <use href="#ab" fill="none" stroke="#dbe6ff" stroke-width="4"/>
+    <use class="kernel" href="#ab" stroke="#2456ce"/>
+  </g>
+  <g transform="translate(0 191)">
+    <text class="pair" x="58" y="-11" fill="#c45524">B → C</text>
+    <use href="#axis"/>
+    <use href="#bc" fill="none" stroke="#f9e3d7" stroke-width="4"/>
+    <use class="kernel" href="#bc" stroke="#c45524"/>
+  </g>
+  <g transform="translate(0 268)">
+    <text class="pair" x="58" y="-11" fill="#52617a">A → C</text>
+    <use href="#axis"/>
+    <g class="candidate">
+      <path class="shrink" d="M113 -24C135 -9 142 -15 164 -27S208 -2 260 -1" fill="none" stroke="#8898b4" stroke-width="4" stroke-dasharray="7 4"/>
+    </g>
+    <g class="zero">
+      <path d="M113 0H260" fill="none" stroke="#52617a" stroke-width="4" stroke-linecap="round"/>
+      <text x="188" y="-12" fill="#52617a" font-size="20">0</text>
+    </g>
+  </g>
+  <path d="M300 57V274" stroke="#e3e9f2" stroke-width="2"/>
+  <g class="candidate" stroke="#a3b0c4">
+    <path d="M388 230H501" stroke-width="4" stroke-dasharray="7 6"/>
+    <path d="M499 222L514 230 499 238Z" fill="#a3b0c4"/>
+  </g>
+  <path class="link" d="M372 201L418 139" stroke="#2456ce"/>
+  <path class="tip" d="M429 123L424 146 409 135Z" fill="#2456ce"/>
+  <path class="link" d="M472 125L518 187" stroke="#c45524"/>
+  <path class="tip" d="M529 202L509 191 524 180Z" fill="#c45524"/>
+  <circle cx="350" cy="230" r="29" fill="#2456ce"/>
+  <circle cx="450" cy="95" r="29" fill="#c45524"/>
+  <circle cx="550" cy="230" r="29" fill="#088477"/>
+  <g fill="white">
+    <text x="350" y="238">A</text>
+    <text x="450" y="103">B</text>
+    <text x="550" y="238">C</text>
+  </g>
+</svg>

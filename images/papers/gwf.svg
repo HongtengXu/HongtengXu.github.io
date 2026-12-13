@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Reconstructing a graph from weighted graph atoms</title>
+  <desc id="desc">Three graph atoms share a five-node cycle. As their weights change, the edges in the Gromov–Wasserstein barycenter grow or shrink. The weights give a three-dimensional representation for clustering.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; fill: #243247; text-anchor: middle }
+    /* A cycle, a fan and a complete graph with uniform masses. Their edge sets
+       are nested, so the identity coupling maximizes edge overlap for every
+       pair. In this example the GW barycenter is the aligned weighted sum.
+       The cycle is shared. The two fan chords have weight b+c, the others c. */
+    .a { transform: scaleX(.10) }
+    .b { transform: scaleX(.80) }
+    .c { transform: scaleX(.10) }
+    .fan { stroke-width: 9 }
+    .extra { stroke-width: 1 }
+    @media (prefers-reduced-motion: no-preference) {
+      .a, .b, .c, .fan, .extra { animation: a 10s ease-in-out infinite }
+      .b { animation-name: b }
+      .c { animation-name: c }
+      .fan { animation-name: fan }
+      .extra { animation-name: extra }
+    }
+    #still:target * { animation: none }
+    @keyframes a {
+      0%, 18%, 100% { transform: scaleX(.82) }
+      33%, 51% { transform: scaleX(.10) }
+      66%, 85% { transform: scaleX(.06) }
+    }
+    @keyframes b {
+      0%, 18%, 66%, 100% { transform: scaleX(.12) }
+      33%, 51% { transform: scaleX(.80) }
+    }
+    @keyframes c {
+      0%, 18%, 100% { transform: scaleX(.06) }
+      33%, 51% { transform: scaleX(.10) }
+      66%, 85% { transform: scaleX(.82) }
+    }
+    @keyframes fan {
+      0%, 18%, 100% { stroke-width: 1.8 }
+      33%, 51% { stroke-width: 9 }
+      66%, 85% { stroke-width: 9.4 }
+    }
+    @keyframes extra {
+      0%, 18%, 100% { stroke-width: .6 }
+      33%, 51% { stroke-width: 1 }
+      66%, 85% { stroke-width: 8.2 }
+    }
+  </style>
+  <defs>
+    <path id="ring" d="M0 -96 91 -30 56 78H-56L-91 -30Z"/>
+    <path id="fan" d="M-56 78 0 -96 56 78"/>
+    <path id="extra" d="M-56 78 91 -30H-91L56 78"/>
+    <g id="nodes" fill="currentColor" stroke="white" stroke-width="5">
+      <circle cy="-96" r="18"/><circle cx="91" cy="-30" r="18"/>
+      <circle cx="56" cy="78" r="18"/><circle cx="-56" cy="78" r="18"/>
+      <circle cx="-91" cy="-30" r="18"/>
+    </g>
+    <rect id="track" y="-9" width="135" height="18" rx="5"/>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <text x="57" y="29">Atoms</text>
+  <text x="183" y="29">Weights</text>
+  <text x="446" y="29">GW barycenter</text>
+  <g fill="none" stroke="currentColor" stroke-width="9">
+    <g transform="translate(57 85) scale(.35)" color="#2456ce">
+      <use href="#ring"/><use href="#nodes"/>
+    </g>
+    <g transform="translate(57 167) scale(.35)" color="#088477">
+      <use href="#ring"/><use href="#fan"/><use href="#nodes"/>
+    </g>
+    <g transform="translate(57 249) scale(.35)" color="#c45524">
+      <use href="#ring"/><use href="#fan"/><use href="#extra"/><use href="#nodes"/>
+    </g>
+  </g>
+  <g transform="translate(115)" fill="#e9eef6">
+    <use href="#track" y="85"/><use href="#track" y="167"/><use href="#track" y="249"/>
+    <use href="#track" class="a" y="85" fill="#2456ce"/>
+    <use href="#track" class="b" y="167" fill="#088477"/>
+    <use href="#track" class="c" y="249" fill="#c45524"/>
+  </g>
+  <path d="M273 165H311M297 151 311 165 297 179" stroke="#8899b7" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" fill="none"/>
+  <g transform="translate(446 158)" stroke="#36589f" stroke-width="10" color="#243247" fill="none">
+    <use href="#ring"/>
+    <use class="fan" href="#fan"/>
+    <use class="extra" href="#extra"/>
+    <use href="#nodes"/>
+  </g>
+  <text x="446" y="285" style="font-size:19px;font-weight:400;fill:#52627a">Thicker edges are stronger</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="title description">
+  <title id="title">Joint graph matching and node embedding</title>
+  <desc id="description">A soft transport plan links blue and orange nodes. It guides their positions in a shared space, whose distances in turn refine the matches. Two alternating updates bring the six pairs together.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; fill: #243247; text-anchor: middle }
+    .node text { font-size: 18px; fill: white }
+    .node circle { stroke: white; stroke-width: 2 }
+    .blue { color: #2456ce } .orange { color: #c45524 }
+    .uncertain { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .uncertain { animation: prune 9s ease-in-out infinite }
+      .transport { animation: sharpen 9s ease-in-out infinite }
+      .point { animation: approach 9s ease-in-out infinite }
+      .pairs { animation: cluster 9s ease-in-out infinite }
+      .forward, .back { animation: pass 4.5s ease-in-out infinite }
+      .back { animation-delay: -2.25s }
+    }
+    #still:target * { animation: none }
+    @keyframes prune {
+      0%, 5%, 100% { opacity: .56 }
+      16%, 42% { opacity: .26 }
+      58%, 91% { opacity: 0 }
+    }
+    @keyframes sharpen {
+      0%, 5%, 100% { opacity: .4; stroke-width: 2 }
+      16%, 42% { opacity: .75; stroke-width: 3 }
+      58%, 91% { opacity: 1; stroke-width: 4 }
+    }
+    /* A coupling update is followed by a position update, twice. */
+    @keyframes approach {
+      0%, 18%, 100% { transform: translate(var(--x), var(--y)) }
+      36%, 68% { transform: translate(calc(var(--x) * .46), calc(var(--y) * .46)) }
+      83%, 91% { transform: translate(0, 0) }
+    }
+    @keyframes cluster {
+      0%, 68%, 100% { opacity: 0 }
+      83%, 91% { opacity: 1 }
+    }
+    @keyframes pass {
+      0%, 14% { stroke-dashoffset: 130; opacity: 0 }
+      17% { opacity: 1 }
+      43%, 55% { stroke-dashoffset: 0; opacity: 1 }
+      70%, 100% { stroke-dashoffset: 0; opacity: 0 }
+    }
+  </style>
+  <defs>
+    <g id="a" class="node blue"><circle r="15" fill="currentColor"/><text y="6">A</text></g>
+    <g id="b" class="node blue"><circle r="15" fill="currentColor"/><text y="6">B</text></g>
+    <g id="c" class="node blue"><circle r="15" fill="currentColor"/><text y="6">C</text></g>
+    <g id="d" class="node blue"><circle r="15" fill="currentColor"/><text y="6">D</text></g>
+    <g id="e" class="node blue"><circle r="15" fill="currentColor"/><text y="6">E</text></g>
+    <g id="f" class="node blue"><circle r="15" fill="currentColor"/><text y="6">F</text></g>
+    <g id="n1" class="node orange"><circle r="15" fill="currentColor"/><text y="6">1</text></g>
+    <g id="n2" class="node orange"><circle r="15" fill="currentColor"/><text y="6">2</text></g>
+    <g id="n3" class="node orange"><circle r="15" fill="currentColor"/><text y="6">3</text></g>
+    <g id="n4" class="node orange"><circle r="15" fill="currentColor"/><text y="6">4</text></g>
+    <g id="n5" class="node orange"><circle r="15" fill="currentColor"/><text y="6">5</text></g>
+    <g id="n6" class="node orange"><circle r="15" fill="currentColor"/><text y="6">6</text></g>
+    <path id="arc" d="M265 111Q301 62 337 111M337 91V111L317 109"/>
+    <rect id="pair" x="-6" y="-20" width="74" height="40" rx="20"/>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+
+  <!-- The same two graphs persist as the transport weights change. -->
+  <g fill="none" stroke-linejoin="round">
+    <path class="uncertain" stroke="#8798b9" stroke-width="2.5"
+          d="M27 55L73 167M74 91L28 195 114 36 151 171 195 46 239 165M114 36L73 167M150 89L197 216M239 78L197 216"/>
+    <path class="transport" stroke="#088477" stroke-width="4" stroke-dasharray="7 5"
+          d="M27 55L28 195M74 91L73 167M114 36L109 222M150 89L151 171M195 46L197 216M239 78L239 165"/>
+    <path stroke="#6289da" stroke-width="5" d="M27 55L74 91 114 36 150 89 74 91M150 89L195 46 239 78"/>
+    <path stroke="#df8a5c" stroke-width="5" d="M28 195L73 167 109 222 151 171 73 167M151 171L197 216 239 165"/>
+  </g>
+  <use href="#a" x="27" y="55"/><use href="#b" x="74" y="91"/><use href="#c" x="114" y="36"/>
+  <use href="#d" x="150" y="89"/><use href="#e" x="195" y="46"/><use href="#f" x="239" y="78"/>
+  <use href="#n4" x="28" y="195"/><use href="#n1" x="73" y="167"/><use href="#n6" x="109" y="222"/>
+  <use href="#n2" x="151" y="171"/><use href="#n5" x="197" y="216"/><use href="#n3" x="239" y="165"/>
+
+  <g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#a2b1cb">
+      <use href="#arc"/><use href="#arc" transform="rotate(180 301 129)"/>
+    </g>
+    <g stroke="#088477" stroke-dasharray="130">
+      <use href="#arc" class="forward"/>
+      <g transform="rotate(180 301 129)"><use href="#arc" class="back"/></g>
+    </g>
+  </g>
+
+  <!-- Corresponding samples converge in a common coordinate system. -->
+  <g stroke="#e4eaf5" stroke-width="1.5">
+    <path d="M374 19V239M420 19V239M466 19V239M512 19V239M558 19V239M354 40H586M354 84H586M354 128H586M354 172H586M354 216H586"/>
+  </g>
+  <g class="pairs" fill="#d9f3ed" stroke="#92d1c6" stroke-width="1.5">
+    <use href="#pair" x="368" y="54"/><use href="#pair" x="411" y="129"/>
+    <use href="#pair" x="375" y="204"/><use href="#pair" x="482" y="203"/>
+    <use href="#pair" x="498" y="126"/><use href="#pair" x="511" y="55"/>
+  </g>
+  <g class="point" style="--x:-17px;--y:24px"><use href="#a" x="383" y="54"/></g>
+  <g class="point" style="--x:48px;--y:-21px"><use href="#n4" x="415" y="54"/></g>
+  <g class="point" style="--x:-50px;--y:7px"><use href="#b" x="426" y="129"/></g>
+  <g class="point" style="--x:9px;--y:-36px"><use href="#n1" x="458" y="129"/></g>
+  <g class="point" style="--x:-18px;--y:-9px"><use href="#c" x="390" y="204"/></g>
+  <g class="point" style="--x:27px;--y:-44px"><use href="#n6" x="422" y="204"/></g>
+  <g class="point" style="--x:-34px;--y:19px"><use href="#d" x="497" y="203"/></g>
+  <g class="point" style="--x:38px;--y:-9px"><use href="#n2" x="529" y="203"/></g>
+  <g class="point" style="--x:1px;--y:37px"><use href="#e" x="513" y="126"/></g>
+  <g class="point" style="--x:22px;--y:-26px"><use href="#n5" x="545" y="126"/></g>
+  <g class="point" style="--x:-10px;--y:-23px"><use href="#f" x="526" y="55"/></g>
+  <g class="point" style="--x:19px;--y:1px"><use href="#n3" x="558" y="55"/></g>
+  <text x="132" y="281">Match nodes</text>
+  <text x="470" y="281">Learn embeddings</text>
+</svg>

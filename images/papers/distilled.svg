@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Distilled Wasserstein learning</title>
+  <desc id="description">Distances between four word vectors are smoothed to fit a topic. Optimal transport connects words in a document to words in the topic. The matched pairs cat and dog, and car and bus, move closer in the embedding.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; text-anchor: middle; fill: #243247 }
+    .small text { font-size: 20px }
+    .blue { color: #2456ce }
+    .orange { color: #c45524 }
+    .words text { fill: currentColor }
+    @media (prefers-reduced-motion: no-preference) {
+      .raw { animation: raw 9s ease-in-out infinite }
+      .smooth { animation: smooth 9s ease-in-out infinite }
+      .plan { animation: transport 9s ease-in-out infinite }
+      .feedback { animation: feedback 9s ease-in-out infinite }
+      .words g { animation: approach 9s ease-in-out infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes raw {
+      0%, 5%, 100% { opacity: 0 }
+      15%, 93% { opacity: 1 }
+    }
+    @keyframes smooth {
+      0%, 20%, 100% { opacity: 0 }
+      34%, 93% { opacity: 1 }
+    }
+    @keyframes transport {
+      0%, 36%, 100% { stroke-dashoffset: 1 }
+      54%, 94% { stroke-dashoffset: 0 }
+    }
+    @keyframes feedback {
+      0%, 55%, 100% { stroke-dashoffset: 1 }
+      72%, 94% { stroke-dashoffset: 0 }
+    }
+    @keyframes approach {
+      0%, 70%, 100% { transform: translateX(var(--offset)) }
+      84%, 93% { transform: translateX(0) }
+    }
+  </style>
+  <defs>
+    <path id="arrow" d="M0 0H28M19 -9 28 0 19 9"/>
+    <path id="return" d="M487 229V239Q487 267 459 267H116Q88 267 88 239V221" pathLength="1"/>
+    <rect id="tile" width="33" height="33" rx="4"/>
+    <g id="distances">
+      <g fill="var(--near)">
+        <use href="#tile" x="37"/><use href="#tile" y="37"/>
+        <use href="#tile" x="111" y="74"/><use href="#tile" x="74" y="111"/>
+      </g>
+      <g fill="var(--mid)">
+        <use href="#tile" x="74"/><use href="#tile" y="74"/>
+        <use href="#tile" x="111" y="37"/><use href="#tile" x="37" y="111"/>
+      </g>
+      <g fill="var(--far)">
+        <use href="#tile" x="74" y="37"/><use href="#tile" x="37" y="74"/>
+      </g>
+      <use href="#tile" x="111" fill="#088477"/><use href="#tile" y="111" fill="#088477"/>
+    </g>
+    <g id="flows">
+      <path d="M424 64H552M424 101H552M424 145H552M424 182H552" stroke-width="6" pathLength="1"/>
+      <path d="M424 64C488 64 488 101 552 101M424 182C488 182 488 145 552 145" stroke-width="8" pathLength="1"/>
+    </g>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <text x="88" y="32">Embeddings</text><text x="270" y="32">Smooth costs</text><text x="488" y="32">Transport</text>
+  <!-- The initial squared distances are normalized by the maximum squared distance.
+       Each pair contracts only after the transport update. -->
+  <g class="words small" fill="currentColor">
+    <path d="M42 94H114M68 187H140" stroke="#c6d0e0" stroke-width="3" stroke-dasharray="5 6"/>
+    <g class="blue" style="--offset:-11px"><text x="53" y="73">cat</text><circle cx="53" cy="94" r="10"/></g>
+    <g class="blue" style="--offset:11px"><text x="103" y="73">dog</text><circle cx="103" cy="94" r="10"/></g>
+    <g class="orange" style="--offset:-11px"><text x="79" y="166">car</text><circle cx="79" cy="187" r="10"/></g>
+    <g class="orange" style="--offset:11px"><text x="129" y="166">bus</text><circle cx="129" cy="187" r="10"/></g>
+  </g>
+  <g fill="none" stroke="#92a1ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#arrow" x="152" y="126"/><use href="#arrow" x="361" y="126"/>
+  </g>
+  <g transform="translate(198 51)">
+    <rect x="-2" y="-2" width="148" height="148" rx="5" fill="#e8edf5"/>
+    <path d="M35 -2V146M72 -2V146M109 -2V146M-2 35H146M-2 72H146M-2 109H146" stroke="white" stroke-width="4"/>
+    <use href="#distances" class="raw" style="--near:#b9ddd8;--mid:#80c0b9;--far:#6db6ae"/>
+    <use href="#distances" class="smooth" style="--near:#7bbdb6;--mid:#4fa79e;--far:#419f95"/>
+  </g>
+  <text x="270" y="228">D → √D</text>
+  <!-- Rows are cat, dog, car, bus. Document masses (.35,.15,.15,.35)
+       move to topic masses (.15,.35,.35,.15). Line widths encode mass. -->
+  <g fill="none">
+    <use href="#flows" stroke="#e1e7f0"/>
+    <use href="#flows" class="plan" stroke="#088477" stroke-dasharray="1"/>
+  </g>
+  <g stroke="white" stroke-width="2">
+    <g fill="#2456ce">
+      <circle cx="424" cy="64" r="15"/><circle cx="424" cy="101" r="10"/>
+      <circle cx="552" cy="64" r="10"/><circle cx="552" cy="101" r="15"/>
+    </g>
+    <g fill="#c45524">
+      <circle cx="424" cy="145" r="10"/><circle cx="424" cy="182" r="15"/>
+      <circle cx="552" cy="145" r="15"/><circle cx="552" cy="182" r="10"/>
+    </g>
+  </g>
+  <g class="small">
+    <text x="424" y="222">Document</text><text x="552" y="222">Topic</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <use href="#return" stroke="#ccd8e5"/>
+    <use href="#return" class="feedback" stroke="#088477" stroke-dasharray="1"/>
+    <path d="M78 231 88 221 98 231" stroke="#088477"/>
+  </g>
+  <rect x="164" y="248" width="248" height="38" fill="white"/>
+  <text x="288" y="275" style="fill:#088477">Update embeddings</text>
+</svg>

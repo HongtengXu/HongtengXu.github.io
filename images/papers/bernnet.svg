@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How BernNet weights shape a spectral filter</title>
+  <desc id="desc">The seven coefficients of a degree-six Bernstein polynomial change together with the resulting filter. The three examples pass low, middle and high frequencies of the normalized graph Laplacian.</desc>
+  <style>
+    text { font: 20px Helvetica, Arial, sans-serif; text-anchor: middle; fill: #52627a }
+    .heading { font-size: 24px; font-weight: 600; fill: #243247 }
+    .label { font-size: 22px; font-weight: 600 }
+    .band { fill: #088477 }
+    .plots { color: #088477 }
+    .weight { transform: scaleY(var(--band)) }
+    /* h(lambda) = sum w_k B_{k,6}(t), t = lambda/2.
+       w_k = 1-k/6, k(6-k)/9, k/6 give 1-t, 10t(1-t)/3, t.
+       The control point and bars interpolate with the same timing,
+       so the curve is the exact weighted sum throughout the loop. */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (d: path("M0 0L1 1")) {
+        .plots, .weight, .response, .label { animation: color 12s ease-in-out infinite }
+        .weight { animation-name: coefficients }
+        .response { animation-name: polynomial }
+        .low { animation-name: low }
+        .band { animation-name: band }
+        .high { animation-name: high }
+      }
+      @supports not (d: path("M0 0L1 1")) {
+        .response { stroke-dasharray: 440; animation: trace 6s ease-in-out infinite }
+      }
+    }
+    #still:target * { animation: none }
+    @keyframes coefficients {
+      0%, 14%, 100% { transform: scaleY(var(--low)) }
+      25%, 39%, 75%, 89% { transform: scaleY(var(--band)) }
+      50%, 64% { transform: scaleY(var(--high)) }
+    }
+    @keyframes polynomial {
+      0%, 14%, 100% { d: path("M350 60 Q456 135 562 210") }
+      25%, 39%, 75%, 89% { d: path("M350 210 Q456 -40 562 210") }
+      50%, 64% { d: path("M350 210 Q456 135 562 60") }
+    }
+    @keyframes color {
+      0%, 14%, 100% { color: #2456ce }
+      25%, 39%, 75%, 89% { color: #088477 }
+      50%, 64% { color: #c45524 }
+    }
+    @keyframes low { 0%, 14%, 100% { fill: #2456ce } 25%, 89% { fill: #97a3b6 } }
+    @keyframes band { 0%, 14%, 50%, 64%, 100% { fill: #97a3b6 } 25%, 39%, 75%, 89% { fill: #088477 } }
+    @keyframes high { 0%, 39%, 75%, 100% { fill: #97a3b6 } 50%, 64% { fill: #c45524 } }
+    @keyframes trace { 0% { stroke-dashoffset: 440 } 65%, 100% { stroke-dashoffset: 0 } }
+  </style>
+  <rect width="600" height="300" fill="white"/>
+  <text class="heading" x="140" y="31">Bernstein weights</text>
+  <text class="heading" x="456" y="31">Filter response</text>
+  <g stroke="#dce4f0" stroke-width="2" fill="none">
+    <path d="M23 60H257M23 135H257M350 60H562M350 135H562M456 60V210" stroke-dasharray="5 5"/>
+    <path d="M23 210H257M350 55V210H570" stroke="#96a6c0"/>
+    <path d="M276 135H314M300 121L314 135 300 149" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke="#8899b7"/>
+  </g>
+  <g class="plots">
+    <g transform="translate(0 210) scale(1 -1)" fill="currentColor">
+      <rect class="weight" x="33" width="22" height="150" rx="4" style="--low:1; --band:0; --high:0"/>
+      <rect class="weight" x="65" width="22" height="150" rx="4" style="--low:.833333; --band:.555556; --high:.166667"/>
+      <rect class="weight" x="97" width="22" height="150" rx="4" style="--low:.666667; --band:.888889; --high:.333333"/>
+      <rect class="weight" x="129" width="22" height="150" rx="4" style="--low:.5; --band:1; --high:.5"/>
+      <rect class="weight" x="161" width="22" height="150" rx="4" style="--low:.333333; --band:.888889; --high:.666667"/>
+      <rect class="weight" x="193" width="22" height="150" rx="4" style="--low:.166667; --band:.555556; --high:.833333"/>
+      <rect class="weight" x="225" width="22" height="150" rx="4" style="--low:0; --band:0; --high:1"/>
+    </g>
+    <path class="response" d="M350 210 Q456 -40 562 210" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g>
+    <text x="44" y="235">0</text><text x="76" y="235">1</text><text x="108" y="235">2</text>
+    <text x="140" y="235">3</text><text x="172" y="235">4</text><text x="204" y="235">5</text><text x="236" y="235">6</text>
+    <text x="332" y="67">1</text><text x="350" y="235">0</text><text x="456" y="235">1</text>
+    <text x="562" y="235">2</text><text x="585" y="215">λ</text>
+  </g>
+  <text class="label low" x="117" y="280">Low-pass</text>
+  <text class="label band" x="300" y="280">Band-pass</text>
+  <text class="label high" x="483" y="280">High-pass</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Estimating a graphon with a Gromov–Wasserstein barycenter</title>
+  <desc id="description">A six-node cycle and a triangular prism have no shared node labels. The orange matrix rearranges as the graphs align to a common grid. Its six shared edges have probability one in the barycenter, and its three extra edges have probability one half.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; fill: #243247; text-anchor: middle }
+    .key text { font-size: 20px }
+    /* A possible GW coupling with uniform masses is a permutation.
+       Initially, vertices 0..5 in the lower matrix occupy positions 3,0,4,2,5,1. */
+    .i0 { --shift: 54px } .i1 { --shift: -18px } .i2 { --shift: 36px }
+    .i3 { --shift: -18px } .i4 { --shift: 18px } .i5 { --shift: -72px }
+    @media (prefers-reduced-motion: no-preference) {
+      .edges { animation: draw 8s ease-in-out infinite }
+      .inputs { animation: reveal 8s ease-in-out infinite }
+      .prism > g { animation: rows 8s ease-in-out infinite }
+      .prism use { animation: cols 8s ease-in-out infinite }
+      .merge { animation: combine 8s ease-in-out infinite }
+      .shared { animation: shared 8s ease-in-out infinite }
+      .extra { animation: extra 8s ease-in-out infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes draw {
+      0%, 100% { stroke-dashoffset: 1 }
+      14%, 93% { stroke-dashoffset: 0 }
+    }
+    @keyframes reveal {
+      0%, 8%, 100% { opacity: 0 }
+      20%, 93% { opacity: 1 }
+    }
+    @keyframes rows {
+      0%, 26% { transform: translateY(var(--shift)) }
+      48%, 100% { transform: translateY(0) }
+    }
+    @keyframes cols {
+      0%, 26% { transform: translateX(var(--shift)) }
+      48%, 100% { transform: translateX(0) }
+    }
+    @keyframes combine {
+      0%, 49%, 100% { stroke-dashoffset: 1 }
+      60%, 94% { stroke-dashoffset: 0 }
+    }
+    @keyframes shared {
+      0%, 57%, 100% { opacity: 0 }
+      69%, 94% { opacity: 1 }
+    }
+    @keyframes extra {
+      0%, 68%, 100% { opacity: 0 }
+      80%, 94% { opacity: 1 }
+    }
+  </style>
+  <defs>
+    <circle id="vertex" r="9.5" stroke="white" stroke-width="2"/>
+    <g id="nodes">
+      <use href="#vertex" x="-46" y="-23"/><use href="#vertex" y="-46"/>
+      <use href="#vertex" x="46" y="-23"/><use href="#vertex" x="46" y="23"/>
+      <use href="#vertex" y="46"/><use href="#vertex" x="-46" y="23"/>
+    </g>
+    <path id="cycle" d="M-46 -23 0 -46 46 -23 46 23 0 46 -46 23Z" pathLength="1"/>
+    <path id="chords" d="M-46 -23H46M0 -46V46M-46 23H46" pathLength="1"/>
+    <path id="arrow" d="M0 0H36M26 -10 36 0 26 10"/>
+    <path id="join" d="M337 68C368 68 357 127 391 127M337 190C368 190 357 127 391 127M380 117 391 127 380 137" pathLength="1"/>
+    <rect id="cell" x="1" y="1" width="16" height="16" rx="2"/>
+    <g id="row">
+      <use href="#cell"/><use href="#cell" x="18"/><use href="#cell" x="36"/>
+      <use href="#cell" x="54"/><use href="#cell" x="72"/><use href="#cell" x="90"/>
+    </g>
+    <g id="grid" fill="#e8edf5">
+      <use href="#row"/><use href="#row" y="18"/><use href="#row" y="36"/>
+      <use href="#row" y="54"/><use href="#row" y="72"/><use href="#row" y="90"/>
+    </g>
+    <g id="ring">
+      <use href="#cell" x="18"/><use href="#cell" x="90"/>
+      <use href="#cell" y="18"/><use href="#cell" x="36" y="18"/>
+      <use href="#cell" x="18" y="36"/><use href="#cell" x="54" y="36"/>
+      <use href="#cell" x="36" y="54"/><use href="#cell" x="72" y="54"/>
+      <use href="#cell" x="54" y="72"/><use href="#cell" x="90" y="72"/>
+      <use href="#cell" y="90"/><use href="#cell" x="72" y="90"/>
+    </g>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <g fill="none" stroke-width="5" stroke-linejoin="round">
+    <g transform="translate(83 68)">
+      <use href="#cycle" stroke="#dae3fa"/>
+      <use class="edges" href="#cycle" stroke="#2456ce" stroke-dasharray="1"/>
+      <use href="#nodes" fill="#2456ce"/>
+    </g>
+    <g transform="translate(83 190)">
+      <g stroke="#f7decd"><use href="#cycle"/><use href="#chords"/></g>
+      <g class="edges" stroke="#c45524" stroke-dasharray="1"><use href="#cycle"/><use href="#chords"/></g>
+      <use href="#nodes" fill="#c45524"/>
+    </g>
+    <g stroke="#92a1ba" stroke-width="4" stroke-linecap="round">
+      <use href="#arrow" x="152" y="68"/><use href="#arrow" x="152" y="190"/>
+      <use href="#join" stroke="#d4ddea"/><use class="merge" href="#join" stroke="#088477" stroke-dasharray="1"/>
+    </g>
+  </g>
+  <g transform="translate(209 14)">
+    <use href="#grid"/><use href="#ring" class="inputs" fill="#2456ce"/>
+  </g>
+  <g transform="translate(209 136)">
+    <use href="#grid"/>
+    <g class="prism inputs" fill="#c45524">
+      <g class="i0"><use class="i1" href="#cell" x="18"/><use class="i2" href="#cell" x="36"/><use class="i5" href="#cell" x="90"/></g>
+      <g class="i1"><use class="i0" href="#cell" y="18"/><use class="i2" href="#cell" x="36" y="18"/><use class="i4" href="#cell" x="72" y="18"/></g>
+      <g class="i2"><use class="i0" href="#cell" y="36"/><use class="i1" href="#cell" x="18" y="36"/><use class="i3" href="#cell" x="54" y="36"/></g>
+      <g class="i3"><use class="i2" href="#cell" x="36" y="54"/><use class="i4" href="#cell" x="72" y="54"/><use class="i5" href="#cell" x="90" y="54"/></g>
+      <g class="i4"><use class="i1" href="#cell" x="18" y="72"/><use class="i3" href="#cell" x="54" y="72"/><use class="i5" href="#cell" x="90" y="72"/></g>
+      <g class="i5"><use class="i0" href="#cell" y="90"/><use class="i3" href="#cell" x="54" y="90"/><use class="i4" href="#cell" x="72" y="90"/></g>
+    </g>
+  </g>
+  <!-- The barycenter update for these couplings is the elementwise mean. -->
+  <g transform="translate(405 18) scale(1.64)">
+    <use href="#grid"/>
+    <use href="#ring" class="shared" fill="#088477"/>
+    <g class="extra" fill="#80cebf">
+      <use href="#cell" x="36"/><use href="#cell" y="36"/>
+      <use href="#cell" x="72" y="18"/><use href="#cell" x="18" y="72"/>
+      <use href="#cell" x="90" y="54"/><use href="#cell" x="54" y="90"/>
+    </g>
+  </g>
+  <g class="key">
+    <rect x="414" y="214" width="19" height="19" rx="3" fill="#e8edf5"/><text x="445" y="231">0</text>
+    <rect x="474" y="214" width="19" height="19" rx="3" fill="#80cebf"/><text x="508" y="231">½</text>
+    <rect x="537" y="214" width="19" height="19" rx="3" fill="#088477"/><text x="567" y="231">1</text>
+  </g>
+  <text x="83" y="281">Input graphs</text>
+  <text x="263" y="281">Alignment</text>
+  <text x="494" y="281">GW barycenter</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Superposing independent Hawkes processes</title>
+  <desc id="description">Blue and orange events retain their times when the streams merge. Each event adds the same decaying response to the combined rate in green.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; text-anchor: middle }
+    .curve { stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; fill: none }
+    @media (prefers-reduced-motion: no-preference) {
+      .blue { animation: merge-a 7s ease-in-out infinite }
+      .orange { animation: merge-b 7s ease-in-out infinite }
+      .reveal { animation: sum 7s linear infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes merge-a {
+      0%, 8% { transform: translateY(-166px) }
+      35%, 93% { transform: translateY(0); opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes merge-b {
+      0%, 20% { transform: translateY(-88px) }
+      41%, 93% { transform: translateY(0); opacity: 1 }
+      100% { opacity: 0 }
+    }
+    @keyframes sum {
+      0%, 41% { transform: translateX(-500px) }
+      78%, 93% { transform: translateX(0); opacity: 1 }
+      100% { opacity: 0 }
+    }
+  </style>
+  <defs>
+    <path id="axis" d="M119 0H580m-7-6 7 6-7 6" fill="none" stroke="#a9b5c9" stroke-width="2.5" stroke-linecap="round"/>
+    <g id="a" fill="#2456ce" stroke="white" stroke-width="2">
+      <circle cx="151" r="7"/><circle cx="182" r="7"/><circle cx="204" r="7"/>
+      <circle cx="345" r="7"/><circle cx="461" r="7"/><circle cx="484" r="7"/>
+    </g>
+    <path id="b" fill="#c45524" stroke="white" stroke-width="2" d="M246 -9l9 9-9 9-9-9zM275 -9l9 9-9 9-9-9zM371 -9l9 9-9 9-9-9zM401 -9l9 9-9 9-9-9zM526 -9l9 9-9 9-9-9z"/>
+    <clipPath id="scan"><rect class="reveal" x="110" y="-60" width="480" height="72"/></clipPath>
+    <!-- All three traces use the same exponential response, with a 30-unit jump and 26-unit decay time. -->
+    <path id="combined" d="M118 0H151v-30c10.3 11.9 20.7 17.3 31 20.9v-30c7.3 11 14.7 17.6 22 22.3v-30c14 25.2 28 32.5 42 37.5v-30c9.7 14.6 19.3 21.6 29 26.4v-30c11.7 19.2 23.3 26.7 35 31.7s23.3 7 35 8.3v-30c8.7 11 17.3 16.8 26 20.8v-30c10 16.2 20 23.7 30 28.8v-30c10 16.6 20 24.4 30 29.6s20 7.7 30 9.3v-30c7.7 10.1 15.3 16 23 20.1v-30c14 23.8 28 30.7 42 35.4v-30c15.7 23.4 31.3 28.6 47 32.4"/>
+  </defs>
+  <rect width="600" height="300" fill="white"/>
+  <path d="M151 66V232M182 66V232M204 66V232M345 66V232M461 66V232M484 66V232M246 144V232M275 144V232M371 144V232M401 144V232M526 144V232" stroke="#dce3ef" stroke-width="2" stroke-dasharray="4 6"/>
+  <g transform="translate(0 66)">
+    <text x="61" y="-6" fill="#2456ce">Rate A</text>
+    <use href="#axis"/>
+    <path class="curve" stroke="#2456ce" d="M118 0H151v-30c10.3 11.9 20.7 17.3 31 20.9v-30c7.3 11 14.7 17.6 22 22.3v-30c15.7 28.2 31.3 34.5 47 39.1s31.3 5.7 47 6.4 31.3 0.9 47 1.1v-30c12.9 15 25.8 20 38.7 23.4s25.8 4.5 38.7 5.3 25.8 1 38.6 1.2v-30c7.7 8.9 15.3 14.1 23 17.8v-30c14.8 24.3 29.7 30.5 44.5 34.8s29.7 5.5 44.5 6.3"/>
+    <use href="#a"/>
+  </g>
+  <g transform="translate(0 144)">
+    <text x="61" y="-6" fill="#c45524">Rate B</text>
+    <use href="#axis"/>
+    <path class="curve" stroke="#c45524" d="M118 0H246v-30c9.7 11.2 19.3 16.5 29 20.2v-30c16 24.5 32 29.7 48 33.5s32 4.7 48 5.3v-30c10 11.9 20 17.5 30 21.2v-30c13.9 21.2 27.8 27.5 41.7 31.8s27.8 5.5 41.7 6.4 27.8 1.1 41.6 1.3v-30c15.7 18.3 31.3 22.4 47 25.4"/>
+    <use href="#b"/>
+  </g>
+  <g transform="translate(0 232)">
+    <text x="61" y="-6" fill="#088477">A + B</text>
+    <use href="#axis"/>
+    <use class="curve" href="#combined" stroke="#dfefed"/>
+    <g clip-path="url(#scan)">
+      <use href="#combined" fill="#e1f5f1"/>
+      <use class="curve" href="#combined" stroke="#088477"/>
+    </g>
+    <use class="blue" href="#a"/>
+    <use class="orange" href="#b"/>
+  </g>
+  <text x="300" y="281" fill="#243247">Same triggering kernel, summed rates</text>
+</svg>

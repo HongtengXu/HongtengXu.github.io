@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="276" viewBox="0 0 560 276" id="still" role="img" aria-labelledby="title description">
+  <title id="title">Hilbert curve projection distance</title>
+  <desc id="description">Five blue samples and five orange samples have equal mass. Following the Hilbert curve gives each color its own ordering. The lines on the right connect equal ranks in the original plane.</desc>
+  <style>
+    text { font: 600 23px Helvetica, Arial, sans-serif; text-anchor: middle }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: trace 7s linear infinite }
+      .pairs { animation: connect 7s ease-in-out infinite }
+    }
+    #still:target * { animation: none }
+    @keyframes trace {
+      0%, 6% { stroke-dashoffset: 900 }
+      56%, 94% { stroke-dashoffset: 0; opacity: 1 }
+      100% { stroke-dashoffset: 0; opacity: 0 }
+    }
+    @keyframes connect {
+      0%, 56% { stroke-dashoffset: 86 }
+      72%, 94% { stroke-dashoffset: 0; opacity: 1 }
+      100% { stroke-dashoffset: 0; opacity: 0 }
+    }
+  </style>
+  <defs>
+    <!-- Both sets span the same square. Ranks are local to each set. -->
+    <path id="hilbert" d="M42 210H102V150H42V30H102V90H162V30H222V150H162V210H222"/>
+    <path id="links" d="M42 210H102M42 150V90M102 30H42M162 90L222 30M222 210L162 150" stroke-width="6" fill="none"/>
+    <g id="samples">
+      <g stroke="white" stroke-width="3">
+        <g fill="#214fc9">
+          <circle cx="42" cy="210" r="20"/><circle cx="42" cy="150" r="20"/>
+          <circle cx="102" cy="30" r="20"/><circle cx="162" cy="90" r="20"/>
+          <circle cx="222" cy="210" r="20"/>
+        </g>
+        <g fill="#c14a20">
+          <circle cx="102" cy="210" r="20"/><circle cx="42" cy="90" r="20"/>
+          <circle cx="42" cy="30" r="20"/><circle cx="222" cy="30" r="20"/>
+          <circle cx="162" cy="150" r="20"/>
+        </g>
+      </g>
+      <g fill="white">
+        <text x="42" y="218">1</text><text x="102" y="218">1</text>
+        <text x="42" y="158">2</text><text x="42" y="98">2</text>
+        <text x="102" y="38">3</text><text x="42" y="38">3</text>
+        <text x="162" y="98">4</text><text x="222" y="38">4</text>
+        <text x="222" y="218">5</text><text x="162" y="158">5</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="560" height="276" fill="white"/>
+  <g fill="none" stroke-width="6" stroke-linejoin="round">
+    <use href="#hilbert" stroke="#dbe2f3"/>
+    <use class="trace" href="#hilbert" stroke="#50628e" stroke-dasharray="900"/>
+    <path d="M260 120H300M285 105L300 120 285 135" stroke="#95a1b9" stroke-linecap="round"/>
+  </g>
+  <use href="#samples"/>
+  <g transform="translate(296)">
+    <use href="#links" stroke="#dbe2f3"/>
+    <use class="pairs" href="#links" stroke="#334673" stroke-dasharray="86"/>
+    <use href="#samples"/>
+  </g>
+  <g fill="#243247">
+    <text x="132" y="264">Hilbert order</text>
+    <text x="428" y="264">Matched samples</text>
+  </g>
+</svg>
