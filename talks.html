@@ -1,378 +1,180 @@
-<!DOCTYPE html>
-<html class="js no-flexbox canvas canvastext webgl no-touch geolocation postmessage websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers applicationcache svg inlinesvg smil svgclippaths gr_hongtengxu_github_io"
-    lang="en">
-<!--<![endif]-->
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-
-    <title>Hongteng Xu | Talks and Tutorials</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="./publications/modernizr-2.5.3.min.js.download"></script>
-
-    <script src="./publications/jquery.min.js.download"></script>
-    <script>
-        window.jQuery || document.write('<script src="/js/vendor/jquery-1.7.2.min.js"><\/script>')
-    </script>
-
-    <script src="./publications/spamspan.min.js.download"></script>
-    <script src="./publications/prettify.js.download"></script>
-
-    <link rel="stylesheet" href="./files/social_widget.css">
-    <link rel="stylesheet" href="./files/glyphicons.css">
-    <link rel="stylesheet" href="./files/bootstrap.css">
-    <link rel="stylesheet" href="./files/bootstrap-responsive.css">
-    <link rel="stylesheet" href="./files/app.css">
-    <!-- <link rel="stylesheet" href="./files/font-awesome.min.css"> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script type="text/javascript" src="./files/plugins.js.download"></script>
-    <script type="text/javascript" src="./files/main.js.download"></script>
-    <link rel="canonical" href="http://hongtengxu.github.io/">
-
-    <!-- to toggle text -->
-    <style type="text/css">
-        a.toggle_text_link {
-            cursor: pointer;
-        }
-        
-        pre.invisible_text {
-            display: none;
-        }
-    </style>
-    <script language="javascript" type="text/javascript">
-        function toggle(element) {
-            if (element.style.display == "block") {
-                element.style.display = "none";
-            } else {
-                element.style.display = "block";
-            }
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talks &amp; Tutorials · Hongteng Xu</title>
+  <meta name="description" content="Lectures, tutorials, and presentation slides by Hongteng Xu on optimal transport, graph learning and temporal point processes.">
+  <link rel="canonical" href="https://hongtengxu.github.io/talks.html">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="files/site.css">
+  <script src="files/site.js"></script>
 </head>
-
-<body class="page page-id-25 page-parent page-template-default top-navbar" data-gr-c-s-loaded="true">
-    <header id="banner" class="navbar navbar-fixed-top" role="banner">
-        <div class="navbar-inner">
-            <div class="container">
-                <nav id="nav-main" class="nav-collapse" role="navigation">
-                    <ul class="nav">
-                        <li class="menu-research">
-                            <a href="http://hongtengxu.github.io/">
-                                <h3>Hongteng Xu</h3>
-                            </a>
-                        </li>
-                        <li class="menu-research">
-                            <a href="./research.html">
-                                <h3>Research</h3>
-                            </a>
-                        </li>
-                        <li class="menu-publications">
-                            <a href="./publication.html">
-                                <h3>Publications</h3>
-                            </a>
-                        </li>
-                        <li class="menu-service">
-                            <a href="./service.html">
-                                <h3>Service</h3>
-                            </a>
-                        </li>
-                        <li class="menu-service">
-                            <a href="./teach.html">
-                                <h3>Teaching</h3>
-                            </a>
-                        </li>
-                        <li class="menu-service">
-                            <a href="./talks.html">
-                                <h3>Talks and Tutorials</h3>
-                            </a>
-                        </li>
-                        <li class="menu-service">
-                            <a href="./students.html">
-                                <h3>Students</h3>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-
-    <div id="wrap" class="container" role="document">
-        <div id="content" class="row">
-            <!-- publications div -->
-            <div id="main" class="span12" role="main">
-                <h1>Tutorials</h1>
-                <br>
-                <ul class="n8H08c UVNKR" style="list-style-type: square; margin-left: 0; margin-right: 0; padding: 0;">
-                    <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                        <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                            <h2>Optimal Transport-Driven Machine Learning: Techniques and Applications</h2>
-                            <h4>8:30 AM - 12:30 PM, Jan. 21, 2026, UTC+8, Singapore, AAAI [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/tutorial_aaai26_full.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                            <h4>Hongteng Xu, Dixin Luo, Minjie Cheng</h4>
-                        </p>
-                        <br>
-                    </li>
-                        The last few years have seen the rapid development of machine learning methods for natural language processing, computer vision, and scientific discovery. 
-                        Many recently developed tools and cutting-edge methodologies are from the theory of optimal transport (OT) and have been particularly successful for various applications, e.g., the model architectures and learning algorithms driven by theoretical and computational optimal transport techniques. 
-                        In this tutorial, we plan to introduce the AAAI community to recent advances in theoretical and computational optimal transport techniques and their applications in designing new model architectures and learning algorithms, especially those proven to be very effective in challenging tasks but are not yet well-known.} 
-                        <br>
-                        <br>
-                        The content of the tutorial relates to several areas within the AAAI community, such as statistical machine learning, optimization algorithms, neural network design and analysis, and various cutting-edge machine learning applications, including multi-modal representation learning, structured data (like graphs and point clouds) modeling, and high-dimensional data generation.
-                        The target audience of this tutorial includes but is not limited to computer scientists, mathematicians, machine learning researchers, and multidisciplinary practitioners, from both theoretical and applied communities, and at both junior and senior levels. 
-                        The participants will learn about theoretical fundamentals, practical implementations, and innovative applications of optimal transport-driven machine learning techniques, the most recent advances of related topics, as well as open problems and directions for future work. 
-                        <br>
-                        <br>
-                        <h3>Part 1: Computational Optimal Transport</h3>
-                        <br>
-                        We first introduce the basic theory of optimal transport, starting from Wasserstein distance, Wasserstein barycenters, and their power on distribution matching and averaging. 
-                        Beyond the basic theory, I will introduce typical optimization algorithms of the Wasserstein distance and its variants, e.g., Sinkhorn-scaling, proximal gradient, Bregman ADMM, etc. 
-                        Additionally, the variants for the acceleration and the extension of Wasserstein distance are introduced, including low-rank Sinkhorn distance, sliced Wasserstein distance, etc.
-                        <br>
-                        <br>
-                        <h3>Part 2: OT-based Representation Learning</h3>
-                        <br>
-                        In this part, we introduce mainstream representation learning methods from the perspective of optimal transport. 
-                        In particular, an interesting regularizer called Monge gap is introduced, which plays a critical role in learning encoders as Monge maps.
-                        For the encoders compressing data information, we extend Monge gap via Gromovization and demonstrate that the Gromov-Monge gap can be explained as an implementation of information bottleneck.
-                        In addition, the extensions of the above methods in multi-modal scenarios are discussed.
-                        <br>
-                        <br>
-                        <h3>Part 3: OT-based Model Architecture Design</h3>
-                        <br>
-                        In this part, we elaborate on OT-driven neural network architectures proposed in recent years, from simple graph neural networks to complicated Transformer architectures. 
-                        Focusing on the message-passing mechanism used in graph neural networks (GNNs), we introduce a novel message-passing layer for GNNs based on graph optimal transport, which leads to a new transductive learning paradigm of GNNs.
-                        Furthermore, we introduce an optimal transport-based attention mechanism for improving the Transformer and its SE(3)-equivariant variant, including the efficient Sinkformer based on Sinkhorn-scaling attention layer, and the SE(3)-Transformer driven by Wasserstein gradient flow. 
-                        <br>
-                        <br>
-                        <h3>Part 4: OT-based Generative Modeling</h3>
-                        <br>
-                        In this part, we introduce mainstream generative modeling methods, including autoencoders (AEs) and generative adversarial networks (GANs), from the perspective of optimal transport. 
-                        Wasserstein autoencoder, Wasserstein GAN, and their variants will be introduced and analyzed in-depth. 
-                        Moreover, we build a connection between optimal transport and recent advanced flow-matching methods, and introduce an improved flow-matching method based on high-order optimal transport (called optimal acceleration transport, OAT for short).
-                        We show that OAT-driven flow matching leads to a new two-stage learning paradigm of generative models, which provides new insights to the community.
-                        <br>
-                </ul>
-                <br>
-                <br>
-                <br>
-                <ul class="n8H08c UVNKR" style="list-style-type: square; margin-left: 0; margin-right: 0; padding: 0;">
-                    <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                        <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                            <h2>Generative Artificial Intelligence towards Macromolecular Modeling</h2>
-                            <h4>9:00 AM - 12:00 PM, Aug. 01, 2025, UTC+8, Beijing, CCF-ADL [<span class=" aw5Odc"><a class="XqQF9c" href="https://drive.google.com/file/d/1HKRbcfgZbKb2NkkbB68lVBCtRYO1Lb2H/view?usp=share_link" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                            <h4>Hongteng Xu</h4>
-                        </p>
-                        <br>
-                    </li>
-                        Conformational generation and design of flexible macromolecules, such as proteins and polymers, has become a cutting-edge area in drug and materials research and development. 
-                        Currently, generative artificial intelligence technologies targeting this area face challenges such as weak model generalization, insufficient versatility, and low computational efficiency. 
-                        This tutorial will introduce advances in generative modeling techniques for flexible macromolecular design. 
-                        It will introduce and discuss innovative work in model architecture and learning algorithms for tasks such as ground-state conformation prediction, protein backbone generation, polymer conformation generation, and polymer property prediction. 
-                        In particular, the tutorial will highlight new applications of mathematical tools such as optimal transport and geometric algebra to modeling flexible macromolecules.
-                </ul>
-                <br>
-                <br>
-                <br>
-                <ul class="n8H08c UVNKR" style="list-style-type: square; margin-left: 0; margin-right: 0; padding: 0;">
-                    <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                        <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                            <h2>Advances in Optimal Transport-based Machine Learning</h2>
-                            <h4>9:00 AM - 12:30 PM, Aug. 19, 2023, UTC+8, Macau, IJCAI [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/IJCAI2023_Tutorial_OTML.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                            <h4>Hongteng Xu</h4>
-                        </p>
-                        <br>
-                    </li>
-                        The last few years have seen the rapid development of machine learning methods for natural language processing, computer vision, and scientific discovery. 
-                        Recently-developed tools and cutting-edge methodologies from the theory of optimal transport (OT), especially the models and algorithms based on the optimal transport distance and its variants, have been particularly successful for these applications. 
-                        An impressive feature of these works is applying new theoretical fruits and computational techniques of various optimal transport distances for comparing probability measures defined on metric spaces with complex structures. 
-                        <br>
-                        <br>
-                        In the proposed tutorial, I plan to introduce the machine learning community to recent advances in computational optimal transport methods, their theoretical foundations, and the corresponding optimal transport-based learning paradigms, especially those proven to be very effective in challenging tasks but are not yet well-known.
-                        In particular, I will introduce (i) the theoretical and computational fundamentals of optimal transport, from the formulations of classic optimal transport distance and its variants to their computation and acceleration methods; 
-                        (ii) the optimal transport-based approaches for high-dimensional data generation and structured data generation, respectively, covering all mainstream generative modeling paradigms (e.g., autoencoders and GANs) and classic nonparametric generative models (e.g., graphons); 
-                        (iii) the applications of optimal transport to privacy-preserving machine learning, including robust multi-modal learning and distributed domain adaptation.
-                        The content above relates to several areas within the IJCAI community, such as statistical machine learning, optimization algorithms, and various cutting-edge machine learning applications, including multi-modal representation learning, structured data (like graphs and point clouds) modeling, and high-dimensional data generation.
-                        <br>
-                        <br>
-                        <h3>Part 1: Computational Optimal Transport</h3>
-                        <br>
-                        I will first introduce the basic theory of optimal transport, starting from Wasserstein distance, Wasserstein barycenters, and their power on distribution matching and averaging. 
-                        Beyond the basic theory, I will introduce typical optimization algorithms of the Wasserstein distance and its variants, e.g., Sinkhorn-scaling, proximal gradient, Bregman ADMM, etc. 
-                        Additionally, the variants for the acceleration and the extension of Wasserstein distance are introduced, including low-rank Sinkhorn distance, sliced Wasserstein distance, etc.
-                        <br>
-                        <br>
-                        <h3>Part 2: OT-based Generative Modeling</h3>
-                        <br>
-                        In this part, I will introduce mainstream generative modeling methods, including autoencoders (AEs) and generative adversarial networks (GANs), from the perspective of optimal transport. 
-                        Wasserstein autoencoder, Wasserstein GAN, and their variants will be introduced and analyzed in-depth. 
-                        Besides the generative models of high-dimensional data, I will further introduce the generative models of structured data like graphs based on the Gromovization of optimal transport.
-                        In particular, Gromov-Wasserstein (GW) distance and barycenters will be introduced. 
-                        Based on the GW distance, I will introduce the learning paradigms of nonparametric and parametric graph generators, respectively.
-                        <br>
-                        <br>
-                        <h3>Part 3: OT-based Privacy-preserving Machine Learning</h3>
-                        <br>
-                        In this part, I will introduce recent advances in privacy-preserving machine learning achieved by optimal transport-based methods. 
-                        Some representative OT-based learning methods will be shown, including the OT-based robust multi-modal learning paradigms for unaligned data, e.g., the Gromov-Wasserstein multi-modal clustering method and the hierarchical optimal transport (HOT) multi-modal classifier.
-                        These methods extend classic multi-kernel fusion (MKF) and canonical component analysis (CCA) to unaligned multi-modal scenarios.
-                        Without using the correspondence among different modalities' samples, these methods can protect data privacy efficiently.
-                        Finally, I will introduce a decentralized optimization method of entropic optimal transport and apply it to distributed domain adaptation.
-                        This work explores the possibility of approximating Wasserstein distance in distributed systems and without data sharing.
-                </ul>
-                <br>
-                <br>
-                <br>
-                <ul class="n8H08c UVNKR" style="list-style-type: square; margin-left: 0; margin-right: 0; padding: 0;">
-                    <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                        <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                            <h2>Gromov-Wasserstein Learning for Structured Data Modeling</h2>
-                            <h4>3 PM - 6 PM, Feb. 23, 2022, PST, Virtually with AAAI [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/AAAI2022_Tutorial_GWL.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                            <h4>Hongteng Xu</h4>
-                        </p>
-                        <br>
-                    </li>
-                        The last few years have seen the rapid development of machine learning methods for modeling structured data coming from biology, chemistry, network science, natural language processing, and computer vision. 
-                        Recently-developed tools and cutting-edge methodologies coming from the theory of optimal transport, especially the models and the algorithms based on the Gromov-Wasserstein (GW) distance and its variants, have proved to be particularly successful for these tasks. 
-                        An impressive feature of these works is the application of new theoretical and computational techniques of Gromovized optimal transport for comparing probability distributions defined on spaces with complex structures, such as graphs, sets, kernels, Riemannian manifolds, and more metric spaces.
-                        <br>
-                        <br>
-                        This tutorial aims to introduce the machine learning community at large to Gromov-Wasserstein learning (GWL) --- a new machine learning framework that has been proven to be very effective in structured data modeling but is not yet very well-known in the community. 
-                        In this tutorial, I introduce (i) the theoretical fundamentals of GWL, including the definition of GW distance, its properties of GW distance and its connections to other optimal transport distance; 
-                        (ii) the computational methods of GW distance and its variants, the GW-based machine learning models and algorithms; 
-                        (iii) the innovative downstream applications of GWL and the challenges of optimal transport and structured data modeling. 
-                        The content above relates to several areas within the AAAI community, such as machine learning and its applications, nonconvex optimization, stochastic algorithms, and graph modeling and analysis. 
-                        More details can be found in the slides attached above.
-                        <br>
-                        <br>
-                        <h3>Part 1</h3>
-                        <br>
-                        I will first provide an introduction to the basic theory of optimal transport, starting from Wasserstein distance, Wasserstein barycenters, and their power on distribution matching and averaging. 
-                        Beyond the basic theory, I will focus on the optimal transport between the distributions defined on incomparable spaces, and accordingly, I will introduce the Gromov-Wasserstein distance for metric measure spaces (mm-spaces) and the corresponding Gromov-Wasserstein barycenters, showing their feasibility and rationality for such challenging scenarios.
-                        Furthermore, I will consider the metric measure spaces with complex structures and define the GW distance and barycenters for the corresponding structured data like graphs (e.g., molecules, networks, and meshes). 
-                        Finally, I will show the potentials of GW distance to graph matching and partitioning.
-                        <br>
-                        <br>
-                        <h3>Part 2</h3>
-                        <br>
-                        I will elaborate on GW distance and its typical variants proposed in recent years. 
-                        For the classic GW distance, I will introduce its typical optimization algorithms, e.g., conjugated gradient, proximal gradient, Bregman ADMM, and so on. 
-                        Additionally, the variants for the acceleration and the extension of GW distance are introduced, including low-rank GW distance, fused GW distance, hierarchical GW distance, sliced GW distance, unbalanced GW distance, etc.
-                        <br>
-                        <br>
-                        <h3>Part 3</h3>
-                        <br>
-                        In this part, I will leverage the GW-related distance to reformulate some existing machine learning methods and propose some new models and algorithms. 
-                        In particular, we will introduce the applications of GW diatance to generative modeling (e.g., the GW-GAN for coupled generative models and the relationally-regularized Wasserstein autoencoder), graph representation method (e.g., GW factorization model), and graph generation (e.g., GW-based graphon estimator and graphon autoencoder).
-                        Finally, I will discuss some ongoing research and interesting directions in the study of GW distance-based machine learning.
-                </ul>
-                <br>
-                <br>
-                <br>
-                <ul class="n8H08c UVNKR" style="list-style-type: square; margin-left: 0; margin-right: 0; padding: 0;">
-                    <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                        <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                            <h2>Modeling and Applications for Temporal Point Processes</h2>
-                            <h4>8 AM - 11 AM, Aug. 4, 2019, Anchorage, Alaska, USA, with KDD [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/KDD2019_tpp_tutorial.pdf" target="_blank"><strong>Slides</strong></a></span>, <span class=" aw5Odc"><a class="XqQF9c" href="https://dl.acm.org/doi/10.1145/3292500.3332298" target="_blank"><strong>Videos</strong></a></span>]</h4>
-                            <h4>Junchi Yan, Hongteng Xu, Liangda Li</h4>
-                        </p>
-                        <br>
-                    </li>
-                        Real-world entities' behaviors, associated with their side information, are often recorded over time as asynchronous event sequences. 
-                        Such event sequences are the basis of many practical applications, neural spiking train study, earth quack prediction, crime analysis, infectious disease diffusion forecasting, condition-based preventative maintenance, information retrieval and behavior-based network analysis and services, etc. 
-                        Temporal point process (TPP) is a principled mathematical tool for the modeling and learning of asynchronous event sequences, which captures the instantaneous happening rate of the events and the temporal dependency between historical and current events. 
-                        TPP provides us with an interpretable model to describe the generative mechanism of event sequences, which is beneficial for event prediction and causality analysis. 
-                        Recently, it has been shown that TPP has potentials to many machine learning and data science applications and can be combined with other cutting-edge machine learning techniques like deep learning, reinforcement learning, adversarial learning, and so on.
-                        <br>
-                        <br>
-                        In the first part of the tutorial, we will start with an elementary introduction of TPP model, including the basic concepts of the model, the simulation method of event sequences; 
-                        in the second part of the tutorial, we will introduce typical TPP models and their traditional learning methods; 
-                        in the third part of the tutorial, we will discuss the recent progress on the modeling and learning of TPP, including neural network-based TPP models, generative adversarial networks (GANs) for TPP, and deep reinforcement learning of TPP; 
-                        in the final part, we will talk about the practical application of TPP, including useful data augmentation methods for learning from imperfect observations, typical applications and examples like healthcare and industry maintenance, and existing open source toolboxes.
-                </ul>
-                <br>
-                <br>
-                <br>
-                <br>
-                <h1>Invited Talks and Posters</h1>
-                <br>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Improved Flow Matching Driven by Optimal Acceleration Transport (Invited Talk at National University of Singapore, January 2025) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/talk_nus_20260123.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Numerical Algorithm-driven Generative Model Design and Adaptation (Invited Talk at Chinese Conference on Machine Leanring and Scientific Applications, August 2024) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/CCML_algnn_081024.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Optimal Transport-driven Implicit Neural Network Design (Invited Talk at Chinese University of Hong Kong (Shenzhen), November 2023) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/SJTU-10312023.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Optimal Transport-driven Implicit Neural Network Design (Invited Talk at Shanghai Jiao Tong University, October 2023) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/SJTU-10312023.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Gromov-Wasserstein Factorization Model for Graph Representation (China OT-ML Seminar, August 2022) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/RUC-KAUST-Workshop-11242021.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Gromov-Wasserstein Learning for Graph Modeling (RUC-KAUST Joint Workshop on Advances in AI, November 2021) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/RUC-KAUST-Workshop-11242021.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Gromov-Wasserstein Factorization Model for Graph Clustering (OT-TDA Workshop, July 2020) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/Talk_Recent_Developments_in_Learning_Hawkes_Processes.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Recent Developments in Learning Hawkes Processes (Indiana University-Purdue University Indianapolis, USA, November 2017) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/Talk_Recent_Developments_in_Learning_Hawkes_Processes.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Learning Granger Causality for Hawkes Processes (Poster, ITA Workshop, February 2017)</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Point Processes and Their Applications (Shanghai Jiao Tong University, December 2016) [<span class=" aw5Odc"><a class="XqQF9c" href="./docs/Talk_Recent_Developments_in_Learning_Hawkes_Processes.pdf" target="_blank"><strong>Slides</strong></a></span>]</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Active Manifold Learning via Gershgorin Circle Guided Sample Selection (ICRA, May 2015)</h4>
-                    </p>
-                </li>
-                <li dir="ltr" class="TYR86d wXCUfe zfr3Q" style="margin-left: 15pt;">
-                    <p dir="ltr" class="CDt4Ke zfr3Q" style="margin-left: 0; padding-left: 0; text-align: left; text-indent: 0;">
-                        <h4>Active Manifold Learning via Gershgorin Circle Guided Sample Selection (Poster, Amazon Graduate Student Symposium, December, 2014)</h4>
-                    </p>
-                </li>
-                <br>
-                <br>
-                <br>
-                <br>
-            </div>
-            <br>
-            <br>
-            <br>
-            <br>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
+<body id="top" class="talks">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Hongteng Xu home">
+        <img src="images/mark.svg" width="44" height="44" alt="">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="publication.html">Publications</a>
+        <a href="teach.html">Teaching</a>
+        <a href="talks.html" aria-current="page">Talks</a>
+        <a href="students.html">Students</a>
+      </nav>
+      <button class="theme" aria-label="Switch theme" hidden><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9.1 9.1 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+      <button class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
     </div>
-</body>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Talks &amp; Tutorials</h1>
 
+    <section class="group">
+      <h2>Tutorials</h2>
+      <div class="group-body">
+        <article>
+          <h3>Optimal Transport-Driven Machine Learning: Techniques and Applications</h3>
+          <p>Hongteng Xu, Dixin Luo, Minjie Cheng</p>
+          <p>AAAI · Singapore · January 21, 2026 · 8:30 AM–12:30 PM (UTC+8) · <a href="./docs/tutorial_aaai26_full.pdf">Slides</a></p>
+          <details>
+            <summary>Abstract and outline</summary>
+            <p>How can optimal transport (OT) guide the design of neural networks and learning algorithms? We cover mathematical foundations, practical implementations, and open questions in representation learning, graph modeling, and high-dimensional data generation.</p>
+            <h4>Part 1 · Computational optimal transport</h4>
+            <p>We introduce Wasserstein distance and barycenters for matching and averaging distributions. We compare Sinkhorn scaling, proximal gradient methods, and Bregman ADMM, then explore low-rank Sinkhorn distance and sliced Wasserstein distance.</p>
+            <h4>Part 2 · Representation learning</h4>
+            <p>We introduce the Monge gap as a regularizer for training encoders to learn Monge maps. For encoders that compress data, we show how the Gromov–Monge gap implements an information bottleneck. We also examine extensions to multimodal data.</p>
+            <h4>Part 3 · Model architecture design</h4>
+            <p>We use graph optimal transport to design a message-passing layer for transductive learning in graph neural networks. We then study Sinkhorn attention in Sinkformer and Wasserstein gradient flow in an SE(3)-equivariant Transformer.</p>
+            <h4>Part 4 · Generative modeling</h4>
+            <p>We analyze Wasserstein autoencoders and Wasserstein GANs before turning to flow matching. We show how optimal acceleration transport, a higher-order form of optimal transport, leads to a two-stage approach to training generative models.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Generative Artificial Intelligence towards Macromolecular Modeling</h3>
+          <p>Hongteng Xu</p>
+          <p>CCF-ADL · Beijing · August 1, 2025 · 9:00 AM–12:00 PM (UTC+8) · <a href="https://drive.google.com/file/d/1HKRbcfgZbKb2NkkbB68lVBCtRYO1Lb2H/view?usp=share_link">Slides</a></p>
+          <details>
+            <summary>Abstract</summary>
+            <p>Flexible molecules such as proteins and polymers can adopt many shapes. Predicting and generating these conformations is important for drug and materials design, but generative models often struggle to generalize and can be expensive to run.</p>
+            <p>We examine neural architectures and learning algorithms for ground-state conformation prediction, protein backbone generation, polymer conformation generation, and polymer property prediction. We focus on how optimal transport and geometric algebra help model flexible macromolecules.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Advances in Optimal Transport-Based Machine Learning</h3>
+          <p>Hongteng Xu</p>
+          <p>IJCAI · Macau · August 19, 2023 · 9:00 AM–12:30 PM (UTC+8) · <a href="./docs/IJCAI2023_Tutorial_OTML.pdf">Slides</a></p>
+          <details>
+            <summary>Abstract and outline</summary>
+            <p>How can we compare probability distributions on spaces with complex structures, such as graphs and point clouds? Optimal transport (OT) provides tools for this problem, with applications in natural language processing, computer vision, and scientific discovery.</p>
+            <p>This tutorial covers the mathematical foundations of optimal transport, algorithms for computing transport distances, and their use in generative modeling and privacy-preserving machine learning.</p>
+            <h4>Part 1 · Computational optimal transport</h4>
+            <p>We begin with Wasserstein distance and Wasserstein barycenters for matching and averaging distributions. We examine Sinkhorn scaling, proximal gradient methods, and Bregman ADMM, then consider faster variants such as low-rank Sinkhorn distance and sliced Wasserstein distance.</p>
+            <h4>Part 2 · Generative modeling with optimal transport</h4>
+            <p>We study autoencoders and generative adversarial networks (GANs) from the perspective of optimal transport, focusing on Wasserstein autoencoders, Wasserstein GANs, and their variants. For structured data such as graphs, we use Gromov–Wasserstein (GW) distance and barycenters to learn both parametric and nonparametric graph generators, including graphons.</p>
+            <h4>Part 3 · Privacy-preserving machine learning</h4>
+            <p>GW multimodal clustering and hierarchical optimal transport classifiers can learn from unaligned data. These methods extend multiple kernel fusion and canonical component analysis to settings where samples across modalities have no known correspondence. We conclude with a decentralized optimization method for entropic optimal transport and its application to distributed domain adaptation without sharing data.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Gromov-Wasserstein Learning for Structured Data Modeling</h3>
+          <p>Hongteng Xu</p>
+          <p>AAAI · Online · February 23, 2022 · 3:00–6:00 PM (PST) · <a href="./docs/AAAI2022_Tutorial_GWL.pdf">Slides</a></p>
+          <details>
+            <summary>Abstract and outline</summary>
+            <p>Graphs, sets, kernels, and Riemannian manifolds arise in biology, chemistry, network science, natural language processing, and computer vision. Comparing probability distributions on these structures is challenging when the underlying spaces differ.</p>
+            <p>This tutorial introduces Gromov–Wasserstein learning (GWL), from the definition and properties of Gromov–Wasserstein distance to its computation and applications in structured data modeling.</p>
+            <h4>Part 1 · Comparing structured data</h4>
+            <p>We begin with Wasserstein distance and barycenters for matching and averaging distributions on a common space. We then introduce GW distance and barycenters for distributions on different metric measure spaces. We model molecules, networks, and meshes as graphs and show how GW distance can help match and partition graphs.</p>
+            <h4>Part 2 · Computing GW distance</h4>
+            <p>We examine conjugate gradient, proximal gradient, and Bregman ADMM algorithms for classical GW distance. We also cover low-rank, fused, hierarchical, sliced, and unbalanced variants of GW distance.</p>
+            <h4>Part 3 · Learning with GW distance</h4>
+            <p>We use GW distance to develop models for coupled data generation (GW-GAN and the relationally regularized Wasserstein autoencoder), graph representation (GW factorization), and graph generation (GW-based graphon estimation and graphon autoencoders). We close with open questions in GW-based machine learning.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Modeling and Applications for Temporal Point Processes</h3>
+          <p>Junchi Yan, Hongteng Xu, Liangda Li</p>
+          <p>KDD · Anchorage, Alaska, USA · August 4, 2019 · 8:00–11:00 AM · <a href="./docs/KDD2019_tpp_tutorial.pdf">Slides</a> · <a href="https://dl.acm.org/doi/10.1145/3292500.3332298">Videos</a></p>
+          <details>
+            <summary>Abstract and outline</summary>
+            <p>Neural spikes, earthquakes, reported crimes, and equipment failures all occur at irregular intervals. Temporal point processes (TPPs) model how the instantaneous rate of an event depends on past events and other observations. This makes them useful for event prediction and causal analysis, with applications ranging from infectious disease forecasting to preventive maintenance, information retrieval, and behavioral network analysis.</p>
+            <p>We introduce the basic concepts of temporal point processes and show how to simulate event sequences. We then examine standard models and learning methods before turning to neural point processes, generative adversarial networks, and deep reinforcement learning. The final part covers data augmentation for imperfect observations, applications in healthcare and industrial maintenance, and open-source toolboxes.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Invited Talks and Posters</h2>
+      <div class="group-body">
+        <ul class="entries">
+          <li>
+            <strong>OAT-FM: Improved Flow Matching via Optimal Acceleration Transport</strong>
+            <span>Invited talk · National University of Singapore · January 23, 2026 · <a href="./docs/talk_nus_20260123.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Numerical Algorithm-Driven Generative Model Design and Adaptation</strong>
+            <span>Invited talk · Chinese Conference on Machine Learning and Scientific Applications · August 2024 · <a href="./docs/CCML_algnn_081024.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Optimal Transport-Driven Implicit Neural Network Design</strong>
+            <span>Invited talk · The Chinese University of Hong Kong, Shenzhen · November 2023 · <a href="./docs/SJTU-10312023.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Optimal Transport-Driven Implicit Neural Network Design</strong>
+            <span>Invited talk · Shanghai Jiao Tong University · October 2023 · <a href="./docs/SJTU-10312023.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Gromov-Wasserstein Factorization Model for Graph Representation</strong>
+            <span>China OT-ML Seminar · August 2022 · <a href="./docs/RUC-KAUST-Workshop-11242021.pdf">Related slides</a></span>
+          </li>
+          <li>
+            <strong>Gromov-Wasserstein Learning for Graph Modeling</strong>
+            <span>RUC-KAUST Joint Workshop on Advances in AI · November 2021 · <a href="./docs/RUC-KAUST-Workshop-11242021.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Gromov-Wasserstein Factorization Model for Graph Clustering</strong>
+            <span>OT-TDA Workshop · July 2020 · <a href="./docs/GWL-Talk-2020.pdf">Related slides</a></span>
+          </li>
+          <li>
+            <strong>Recent Developments in Learning Hawkes Processes</strong>
+            <span>Indiana University–Purdue University Indianapolis, USA · November 2017 · <a href="./docs/Talk_Recent_Developments_in_Learning_Hawkes_Processes.pdf">Slides</a></span>
+          </li>
+          <li>
+            <strong>Learning Granger Causality for Hawkes Processes</strong>
+            <span>Poster · ITA Workshop · February 2017</span>
+          </li>
+          <li>
+            <strong>Point Processes and Their Applications</strong>
+            <span>Shanghai Jiao Tong University · December 2016 · <a href="./docs/Talk_Recent_Developments_in_Learning_Hawkes_Processes.pdf">Related slides</a></span>
+          </li>
+          <li>
+            <strong>Active Manifold Learning via Gershgorin Circle Guided Sample Selection</strong>
+            <span>ICRA · May 2015</span>
+          </li>
+          <li>
+            <strong>Active Manifold Learning via Gershgorin Circle Guided Sample Selection</strong>
+            <span>Poster · Amazon Graduate Student Symposium · December 2014</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Hongteng Xu</span>
+    <div class="elsewhere">
+      <a href="https://gsai.ruc.edu.cn/english/hongtengxu">RUC</a>
+      <a href="https://orcid.org/0000-0003-4192-5360">ORCID</a>
+      <a href="https://www.linkedin.com/in/hongteng-xu-85a60546/">LinkedIn</a>
+      <a href="https://x.com/HongtengXu">X</a>
+    </div>
+    <a class="back" href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
 </html>
