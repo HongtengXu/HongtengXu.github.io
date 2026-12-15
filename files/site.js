@@ -110,6 +110,96 @@ function drawContours(svg) {
   }
 }
 
+// Use the displayed paper details as the source of truth. Only the key and
+// publication metadata that aren't shown in the list live in data attributes.
+function formatBibTeX(item, year) {
+  const link = item.querySelector('h3 a');
+  const data = item.dataset;
+  const journal = data.type === 'journal';
+  const venue = item.querySelector('.venue').firstChild.textContent.split('·')[0].trim();
+  const doi = data.doi || new URL(link.href).pathname.match(/10\.\d{4,9}\/.+$/)?.[0];
+  const tex = value => value.replace(/[&%#_]/g, '\\$&').replaceAll('²', '$^{2}$').replaceAll('é', "{\\'e}");
+  const authors = item.querySelector('h3 + p').textContent.replaceAll('*', '').trim();
+  const fields = {
+    author: tex(authors.split(/,\s*/).join(' and ')),
+    title: '{' + tex(link.textContent.trim()) + '}',
+    journal: journal && tex(venue.replace(/ \([^)]+\)$/, '')),
+    booktitle: !journal && tex(data.booktitle || venue),
+    year,
+    series: data.series,
+    volume: data.volume,
+    number: data.number,
+    articleno: data.articleno,
+    pages: data.pages,
+    publisher: data.publisher,
+    doi,
+    url: !doi && link.href
+  };
+  const lines = Object.entries(fields).filter(([, value]) => value)
+    .map(([name, value]) => '  ' + name + ' = {' + value + '}');
+  return (journal ? '@article{' : '@inproceedings{') + data.cite + ',\n' + lines.join(',\n') + '\n}';
+}
+
+function setupCitations(groups) {
+  const dialog = document.getElementById('bibtex-dialog');
+  if (!dialog?.showModal) return;
+  const tag = document.getElementById('bibtex-tag').content.firstElementChild;
+  const citation = dialog.querySelector('pre');
+  const copy = dialog.querySelector('.copy-bibtex');
+  const label = copy.querySelector('span');
+  const status = dialog.querySelector('[role=status]');
+  let timer;
+  function resetCopy() {
+    clearTimeout(timer);
+    copy.classList.remove('success');
+    label.textContent = 'Copy';
+    status.textContent = '';
+  }
+
+  for (const { year, items } of groups) {
+    for (const { item } of items) {
+      const title = item.querySelector('h3 a');
+      const button = tag.cloneNode(true);
+      button.setAttribute('aria-label', 'BibTeX for ' + title.textContent);
+      title.after('\u00a0', button);
+      button.addEventListener('click', () => {
+        resetCopy();
+        citation.textContent = formatBibTeX(item, year);
+        dialog.showModal();
+        citation.scrollTop = 0;
+      });
+    }
+  }
+  dialog.querySelector('.close-bibtex').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  copy.addEventListener('click', async () => {
+    const text = citation.textContent;
+    resetCopy();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      if (!dialog.open || citation.textContent !== text) return;
+      // Keep the entry selected for manual copying if both clipboard methods fail.
+      citation.focus();
+      window.getSelection().selectAllChildren(citation);
+      let copied = false;
+      try { copied = document.execCommand?.('copy'); } catch { /* Clipboard access is blocked. */ }
+      if (!copied) {
+        status.textContent = 'Citation selected. Use your device’s Copy command.';
+        return;
+      }
+      window.getSelection().removeAllRanges();
+      copy.focus();
+    }
+    if (!dialog.open || citation.textContent !== text) return;
+    copy.classList.add('success');
+    label.textContent = 'Copied';
+    timer = setTimeout(resetCopy, 2000);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const filters = document.querySelector('.filters');
   if (!filters) return;
@@ -173,4 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
     input.focus();
   });
   filterPapers();
+  // Add the tags after capturing search text so they don't affect filtering.
+  setupCitations(groups);
 });
